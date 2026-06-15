@@ -53,3 +53,81 @@ pre.key { background: #0d111a; border: 1px solid var(--border); border-radius: 1
 .donate .qr { border-radius: 10px; background: #fff; padding: 8px; flex: none; }
 .wallet { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
 .wallet code { background: #0d111a; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 13px; word-break: break-all; user-select: all; }
+
+/* ============ Liveliness: motion + interactions ============ */
+/* Animated aurora background drift. */
+body {
+  background-attachment: fixed;
+  animation: bgdrift 18s ease-in-out infinite alternate;
+}
+@keyframes bgdrift {
+  0%   { background-position: 50% -10%; }
+  100% { background-position: 54% -4%; }
+}
+
+/* Entrance: fade + rise. Applied to key blocks; staggered for cards. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero, main > h2, main > p, main > ol, main > ul, .donate { animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.hero h1 { animation: rise 0.7s 0.05s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.grid .card { animation: rise 0.6s both; }
+.grid .card:nth-child(1) { animation-delay: 0.06s; }
+.grid .card:nth-child(2) { animation-delay: 0.14s; }
+.grid .card:nth-child(3) { animation-delay: 0.22s; }
+
+/* Logo: a happy bouncing bolt. */
+nav .logo { display: inline-block; animation: bolt 2.4s ease-in-out infinite; }
+@keyframes bolt {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  25%      { transform: translateY(-3px) rotate(-6deg); }
+  50%      { transform: translateY(0) rotate(0); }
+  60%      { transform: translateY(-1px) rotate(4deg); }
+}
+
+/* Badge gentle float. */
+.badge { animation: rise 0.6s both, floaty 3.5s 0.6s ease-in-out infinite; }
+@keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+
+/* Buttons: springy lift + press. */
+.btn { transition: transform 0.16s cubic-bezier(0.2, 1.6, 0.4, 1), box-shadow 0.2s, background 0.2s; will-change: transform; }
+.btn:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 10px 24px -8px var(--accent); }
+.btn.green:hover { box-shadow: 0 10px 24px -8px var(--accent2); }
+.btn:active { transform: translateY(0) scale(0.97); }
+
+/* Cards: lift + glow on hover. */
+.card { transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
+.card:hover { transform: translateY(-6px); border-color: var(--accent); box-shadow: 0 18px 40px -20px rgba(88, 101, 242, 0.6); }
+
+/* Nav links underline grow. */
+nav a:not(.btn) { position: relative; }
+nav a:not(.btn)::after { content: ''; position: absolute; left: 0; bottom: -4px; height: 2px; width: 0; background: var(--accent); transition: width 0.2s ease; }
+nav a:not(.btn):hover::after { width: 100%; }
+
+/* QR pops a little. */
+.donate .qr { transition: transform 0.2s ease; }
+.donate .qr:hover { transform: scale(1.05) rotate(-1deg); }
+
+/* ============ Policy gate modal ============ */
+.oc-backdrop {
+  position: fixed; inset: 0; background: rgba(4, 6, 10, 0.7); backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 20px;
+  animation: fade 0.18s ease both;
+}
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+.oc-modal {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+  padding: 26px; max-width: 440px; width: 100%; box-shadow: 0 30px 80px -20px #000;
+  animation: pop 0.25s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+@keyframes pop { from { opacity: 0; transform: translateY(20px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.oc-modal h3 { margin: 0 0 6px; font-size: 20px; }
+.oc-modal .check { margin: 14px 0; }
+.oc-modal .row { display: flex; gap: 10px; margin-top: 18px; }
+.oc-modal .btn[disabled] { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+
+/* Respect users who prefer no motion. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
