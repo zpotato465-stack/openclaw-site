@@ -24,6 +24,24 @@
   setHref('invite-zelper', cfg.inviteZelper);
   setHref('invite-clawy', cfg.inviteClawy);
 
+  var copyBtn = document.getElementById('copy-wallet');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async function () {
+      var el = document.getElementById('wallet-addr');
+      var addr = el ? el.textContent.trim() : '';
+      try {
+        await navigator.clipboard.writeText(addr);
+        var prev = copyBtn.textContent;
+        copyBtn.textContent = 'Copied ✓';
+        setTimeout(function () {
+          copyBtn.textContent = prev;
+        }, 1500);
+      } catch (_) {
+        alert('Copy failed — select the address and copy manually.');
+      }
+    });
+  }
+
   var btn = document.getElementById('get-key-btn');
   if (btn) {
     btn.addEventListener('click', function () {
