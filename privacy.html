@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Zelper — Privacy Policy</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <nav>
+      <a class="logo" href="index.html">⚡ Zelper</a>
+      <span class="spacer"></span>
+      <a href="index.html#features">Features</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+    <main class="wrap">
+      <h1>Privacy Policy</h1>
+      <p class="muted">Last updated: 2026-06-14</p>
+      <div class="terms">
+This policy explains what Zelper and Clawy collect and how the data is handled. Zelper is
+self-hostable; when you run your own instance, you are the data controller for your server.
+
+1. WHAT WE COLLECT
+   • Discord identifiers (user IDs, channel IDs, role IDs) needed to run features you use:
+     giveaway entrants, ticket owners, protection whitelists/quarantines.
+   • For Dev license keys: a ONE-WAY HASH of the email you provide (not the email itself)
+     plus an issue/expiry timestamp, embedded in the signed key.
+   • Operational logs (e.g. moderation actions) if you enable a log channel.
+
+2. WHAT WE DO NOT COLLECT
+   • We do not sell data. We do not run third-party ad/analytics trackers on the bots.
+   • Message content is not stored; the bots use slash commands and buttons.
+
+3. YOUR API KEY AND TOKENS ARE PROTECTED
+   • In the Control Panel app, your Discord tokens and your AI provider API key are encrypted
+     at rest using your operating system's keychain (macOS Keychain / Windows DPAPI /
+     libsecret). They can be decrypted ONLY by your OS user account on your machine.
+   • They are never written to disk in plaintext and are never transmitted to us. The AI
+     provider key is used only to call the provider's API from your own server.
+   • If you self-host without the Control Panel, secrets live in your local .env / host
+     environment variables, which you control.
+
+4. AI PROCESSING (Clawy / Dev)
+   • When you use /studio, your prompt is sent to your configured AI provider (e.g. Anthropic)
+     to generate a build plan, under that provider's terms and privacy policy. We do not
+     retain prompts beyond what is needed to return the result to you.
+
+5. DATA RETENTION & DELETION
+   • Self-hosted data is stored locally (JSON files) and removed when you delete it or the
+     instance. To remove a user's data, delete the relevant giveaway/ticket/whitelist entry.
+   • License keys can be revoked (a future update may rotate the signing secret).
+
+6. CHILDREN
+   • Zelper is not directed to children under 13 (or the minimum age in your jurisdiction).
+     Comply with Discord's and Roblox's age requirements.
+
+7. CHANGES
+   • We may update this policy. Material changes will be reflected here with a new date.
+   • Note (see Terms): some features will become paid in a future update.
+
+8. CONTACT
+   • Questions about your data: contact the operator of the Zelper/Clawy instance you use.
+      </div>
+    </main>
+    <footer><p>See also the <a href="terms.html">Terms &amp; Conditions</a>. Back to <a href="index.html">home</a>.</p></footer>
+  </body>
+</html>

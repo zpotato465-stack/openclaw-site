@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Zelper — Discord bot for giveaways, tickets & AI Roblox dev</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <nav>
+      <span class="logo">⚡ Zelper</span>
+      <span class="spacer"></span>
+      <a href="index.html#features">Features</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+      <a class="btn" id="nav-invite" href="#">Add to Discord</a>
+    </nav>
+
+    <header class="hero wrap">
+      <span class="badge">Free during beta · some features become paid later</span>
+      <h1>One bot. Giveaways, tickets, and an AI that builds your Roblox game.</h1>
+      <p>
+        <b>Zelper</b> is a free Discord bot for giveaway panels and support tickets. Upgrade to the
+        <b>Dev edition</b> to generate and edit Roblox Studio games with Claude — straight from Discord.
+      </p>
+      <a class="btn" id="hero-invite" href="#">➕ Add Zelper to Discord</a>
+      <a class="btn alt" href="pricing.html">Get the Dev edition (free)</a>
+    </header>
+
+    <main class="wrap" id="features">
+      <div class="grid">
+        <div class="card">
+          <h3>🎉 Giveaways</h3>
+          <p class="muted">Button-enter giveaway panels with timed endings, multiple winners, and reroll.</p>
+        </div>
+        <div class="card">
+          <h3>🎫 Tickets</h3>
+          <p class="muted">A ticket panel that spins up private channels for support, with one-click close.</p>
+        </div>
+        <div class="card dev">
+          <h3>🛠️ AI Roblox dev <span class="muted">(Dev)</span></h3>
+          <p class="muted">
+            <code>/studio "make a tycoon"</code> → Claude generates a build plan and the Zelper Studio
+            plugin applies it in Roblox Studio. Gated by a license key.
+          </p>
+        </div>
+      </div>
+
+      <h2>How the Dev edition stays secure</h2>
+      <ul class="muted">
+        <li>License keys are <b>HMAC-signed</b> — unforgeable without the server secret.</li>
+        <li>The Studio bridge requires a <b>signed, short-lived token</b> + HMAC-signed requests (no replay).</li>
+        <li>Your Claude API key stays on the server — the plugin never sees it.</li>
+      </ul>
+
+      <h2>Get started</h2>
+      <ol class="muted">
+        <li><a id="invite-link" href="#">Add Zelper to your server</a>.</li>
+        <li>Run <code>/help</code>. Free features work immediately.</li>
+        <li>For Dev: grab a <a href="pricing.html">free key</a>, run <code>/agree</code> then <code>/activate</code>.</li>
+      </ol>
+    </main>
+
+    <footer>
+      <p>Zelper is free during beta. In a future update, some features will require a purchase — see the <a href="terms.html">Terms</a> &amp; <a href="privacy.html">Privacy</a>.</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
