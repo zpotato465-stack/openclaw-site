@@ -5,13 +5,14 @@
  * on first photo use; the browser caches it, and once loaded the app keeps
  * working offline for detection within the same session.
  */
-var CACHE = 'snapcal-v1';
+var CACHE = 'snapcal-v2';
 var SHELL = [
   './',
   './index.html',
   './styles.css',
   './app.js',
   './foods.js',
+  './i18n.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
