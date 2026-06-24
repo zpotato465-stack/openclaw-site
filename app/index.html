@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0c1410" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="SnapCal" />
+    <title>SnapCal — Photo Calorie Tracker</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%A5%97%3C/text%3E%3C/svg%3E" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- ========== ONBOARDING ========== -->
+    <section id="onboard" class="screen hidden">
+      <div class="ob-card">
+        <h1>🥗 SnapCal</h1>
+        <p class="muted" data-i18n="tagline">Let's figure out your daily calorie goal.</p>
+
+        <label data-i18n="language">Language</label>
+        <div class="seg" id="lang-seg">
+          <button type="button" class="seg-btn lang-btn" data-lang="en">English</button>
+          <button type="button" class="seg-btn lang-btn" data-lang="ar">العربية</button>
+        </div>
+
+        <label data-i18n="goal">Goal
+          <select id="ob-goal">
+            <option value="lose" data-i18n="goal_lose">Lose weight</option>
+            <option value="maintain" selected data-i18n="goal_maintain">Maintain weight</option>
+            <option value="gain" data-i18n="goal_gain">Gain weight</option>
+          </select>
+        </label>
+
+        <label data-i18n="sex">Sex
+          <select id="ob-sex">
+            <option value="male" data-i18n="sex_male">Male</option>
+            <option value="female" data-i18n="sex_female">Female</option>
+          </select>
+        </label>
+
+        <div class="row2">
+          <label data-i18n="age">Age
+            <input id="ob-age" type="number" inputmode="numeric" min="13" max="100" value="25" />
+          </label>
+          <label data-i18n="activity">Activity
+            <select id="ob-activity">
+              <option value="1.2" data-i18n="act_sed">Sedentary</option>
+              <option value="1.375" selected data-i18n="act_light">Light</option>
+              <option value="1.55" data-i18n="act_mod">Moderate</option>
+              <option value="1.725" data-i18n="act_very">Very active</option>
+              <option value="1.9" data-i18n="act_athlete">Athlete</option>
+            </select>
+          </label>
+        </div>
+
+        <label data-i18n="units">Units</label>
+        <div class="seg" id="units-seg">
+          <button type="button" class="seg-btn active" data-units="metric" data-i18n="metric">Metric</button>
+          <button type="button" class="seg-btn" data-units="imperial" data-i18n="imperial">Imperial</button>
+        </div>
+
+        <div class="row2">
+          <label id="lbl-height" data-i18n="height_cm">Height (cm)
+            <input id="ob-height" type="number" inputmode="decimal" value="170" />
+          </label>
+          <label id="lbl-weight" data-i18n="weight_kg">Weight (kg)
+            <input id="ob-weight" type="number" inputmode="decimal" value="70" />
+          </label>
+        </div>
+        <div class="row2 hidden" id="imp-height">
+          <label data-i18n="height_ft">Height (ft)
+            <input id="ob-ft" type="number" inputmode="numeric" value="5" />
+          </label>
+          <label data-i18n="height_in">Height (in)
+            <input id="ob-in" type="number" inputmode="numeric" value="7" />
+          </label>
+        </div>
+
+        <button class="btn block" id="ob-save" data-i18n="calc_goal">Calculate my goal →</button>
+        <p class="fineprint muted" data-i18n="privacy_note">Everything stays on your device.</p>
+      </div>
+    </section>
+
+    <!-- ========== MAIN APP ========== -->
+    <section id="app" class="screen hidden">
+      <header class="topbar">
+        <span class="brand">🥗 SnapCal</span>
+        <button class="icon-btn" id="open-settings" title="Settings" aria-label="Settings">⚙️</button>
+      </header>
+
+      <div class="wrap">
+        <div class="ring-card">
+          <svg class="ring" viewBox="0 0 120 120" width="150" height="150">
+            <circle class="ring-bg" cx="60" cy="60" r="52" />
+            <circle class="ring-fg" id="ring-fg" cx="60" cy="60" r="52" />
+          </svg>
+          <div class="ring-center">
+            <div class="ring-num"><span id="kcal-eaten">0</span></div>
+            <div class="ring-sub" id="kcal-of">of 2000 kcal</div>
+            <div class="ring-left muted" id="kcal-left">2000 left</div>
+          </div>
+        </div>
+
+        <div class="macros" id="macros"></div>
+
+        <div class="history-card">
+          <div class="hist-head" data-i18n="last7">Last 7 days</div>
+          <div class="hist-bars" id="hist-bars"></div>
+        </div>
+
+        <div class="actions">
+          <button class="btn block big" id="snap-btn" data-i18n="snap_btn">📷 Snap a photo of food</button>
+          <button class="btn alt block" id="scan-btn" data-i18n="scan_btn">🏷️ Scan a barcode</button>
+          <button class="btn alt block" id="search-btn" data-i18n="search_btn">🔎 Search food manually</button>
+        </div>
+
+        <h2 class="log-title"><span data-i18n="today">Today</span> <span class="muted" id="today-date"></span></h2>
+        <ul class="log" id="log"></ul>
+        <p class="empty muted" id="log-empty" data-i18n="log_empty">No food logged yet.</p>
+      </div>
+    </section>
+
+    <!-- ========== CAMERA SHEET ========== -->
+    <div class="sheet-backdrop hidden" id="cam-sheet">
+      <div class="sheet">
+        <div class="sheet-head">
+          <h3 data-i18n="detect_food">📷 Detect food</h3>
+          <button class="icon-btn" id="cam-close" aria-label="Close">✕</button>
+        </div>
+        <input type="file" id="cam-input" accept="image/*" capture="environment" hidden />
+        <div class="preview-box" id="preview-box">
+          <p class="muted" id="cam-hint" data-i18n="cam_hint">Tap below to take or choose a photo.</p>
+          <img id="preview-img" alt="" hidden />
+        </div>
+        <div class="detect-status muted" id="detect-status" hidden></div>
+        <div class="detect-results" id="detect-results"></div>
+        <button class="btn block" id="pick-photo" data-i18n="pick_photo">Take / choose photo</button>
+      </div>
+    </div>
+
+    <!-- ========== BARCODE SCAN SHEET ========== -->
+    <div class="sheet-backdrop hidden" id="scan-sheet">
+      <div class="sheet">
+        <div class="sheet-head">
+          <h3 data-i18n="scan_title">🏷️ Scan barcode</h3>
+          <button class="icon-btn" id="scan-close" aria-label="Close">✕</button>
+        </div>
+        <p class="muted" data-i18n="scan_hint">Point your camera at a barcode.</p>
+        <div class="scan-video-wrap">
+          <video id="scan-video" playsinline muted></video>
+          <div class="scan-reticle"></div>
+        </div>
+        <div class="detect-status muted" id="scan-status" hidden></div>
+        <button class="btn block" id="scan-start" data-i18n="start_scan">Start camera</button>
+      </div>
+    </div>
+
+    <!-- ========== SEARCH SHEET ========== -->
+    <div class="sheet-backdrop hidden" id="search-sheet">
+      <div class="sheet">
+        <div class="sheet-head">
+          <h3 data-i18n="add_food">🔎 Add food</h3>
+          <button class="icon-btn" id="search-close" aria-label="Close">✕</button>
+        </div>
+        <input type="search" id="search-input" data-i18n-ph="search_ph" placeholder="Search…" autocomplete="off" />
+        <ul class="search-results" id="search-results"></ul>
+      </div>
+    </div>
+
+    <!-- ========== QUANTITY SHEET ========== -->
+    <div class="sheet-backdrop hidden" id="qty-sheet">
+      <div class="sheet">
+        <div class="sheet-head">
+          <h3 id="qty-title">Add food</h3>
+          <button class="icon-btn" id="qty-close" aria-label="Close">✕</button>
+        </div>
+        <p class="muted" id="qty-serving"></p>
+        <label data-i18n="servings">Servings
+          <div class="stepper">
+            <button type="button" id="qty-minus">−</button>
+            <input id="qty-val" type="number" inputmode="decimal" step="0.5" min="0.5" value="1" />
+            <button type="button" id="qty-plus">+</button>
+          </div>
+        </label>
+        <div class="qty-kcal">≈ <b id="qty-kcal">0</b> kcal</div>
+        <button class="btn block" id="qty-add" data-i18n="add_today">Add to today</button>
+      </div>
+    </div>
+
+    <!-- ========== SETTINGS SHEET ========== -->
+    <div class="sheet-backdrop hidden" id="settings-sheet">
+      <div class="sheet">
+        <div class="sheet-head">
+          <h3 data-i18n="settings">⚙️ Settings</h3>
+          <button class="icon-btn" id="settings-close" aria-label="Close">✕</button>
+        </div>
+        <label data-i18n="language">Language</label>
+        <div class="seg" id="lang-seg2">
+          <button type="button" class="seg-btn lang-btn" data-lang="en">English</button>
+          <button type="button" class="seg-btn lang-btn" data-lang="ar">العربية</button>
+        </div>
+        <div class="set-row"><span data-i18n="daily_goal">Daily goal</span><b id="set-goal">2000 kcal</b></div>
+        <div class="set-row"><span data-i18n="maintenance">Maintenance (TDEE)</span><b id="set-tdee">— kcal</b></div>
+        <button class="btn alt block" id="set-recalc" data-i18n="recalc">Recalculate my goal</button>
+        <button class="btn alt block" id="set-clear" data-i18n="clear_today">Clear today's log</button>
+        <p class="fineprint muted" data-i18n="settings_note">SnapCal is a free, offline-first PWA.</p>
+      </div>
+    </div>
+
+    <div class="toast hidden" id="toast"></div>
+
+    <script src="i18n.js"></script>
+    <script src="foods.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

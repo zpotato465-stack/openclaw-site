@@ -1,0 +1,16 @@
+{
+  "name": "SnapCal — Photo Calorie Tracker",
+  "short_name": "SnapCal",
+  "description": "Free calorie tracker. Set a daily goal from your body stats and log food by snapping a photo — detected on-device.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0c1410",
+  "theme_color": "#0c1410",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
