@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0c1410" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="SnapCal" />
+    <title>SnapCal — Photo Calorie Tracker</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%A5%97%3C/text%3E%3C/svg%3E" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- ========== ONBOARDING ========== -->
+    <section id="onboard" class="screen hidden">
+      <div class="ob-card">
+        <h1>🥗 SnapCal</h1>
+        <p class="muted">Let's figure out your daily calorie goal. Takes 20 seconds.</p>
+
+        <label>Goal
+          <select id="ob-goal">
+            <option value="lose">Lose weight</option>
+            <option value="maintain" selected>Maintain weight</option>
+            <option value="gain">Gain weight</option>
+          </select>
+        </label>
+
+        <label>Sex
+          <select id="ob-sex">
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+          </select>
+        </label>
+
+        <div class="row2">
+          <label>Age
+            <input id="ob-age" type="number" inputmode="numeric" min="13" max="100" value="25" />
+          </label>
+          <label>Activity
+            <select id="ob-activity">
+              <option value="1.2">Sedentary</option>
+              <option value="1.375" selected>Light (1–3 d/wk)</option>
+              <option value="1.55">Moderate (3–5 d/wk)</option>
+              <option value="1.725">Very active</option>
+              <option value="1.9">Athlete</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="units-toggle">Units
+          <div class="seg">
+            <button type="button" class="seg-btn active" data-units="metric">Metric</button>
+            <button type="button" class="seg-btn" data-units="imperial">Imperial</button>
+          </div>
+        </label>
+
+        <div class="row2">
+          <label id="lbl-height">Height (cm)
+            <input id="ob-height" type="number" inputmode="decimal" value="170" />
+          </label>
+          <label id="lbl-weight">Weight (kg)
+            <input id="ob-weight" type="number" inputmode="decimal" value="70" />
+          </label>
+        </div>
+        <!-- imperial height uses ft + in -->
+        <div class="row2 hidden" id="imp-height">
+          <label>Height (ft)
+            <input id="ob-ft" type="number" inputmode="numeric" value="5" />
+          </label>
+          <label>Height (in)
+            <input id="ob-in" type="number" inputmode="numeric" value="7" />
+          </label>
+        </div>
+
+        <button class="btn block" id="ob-save">Calculate my goal →</button>
+        <p class="fineprint muted">Everything stays on your device. Estimates only — not medical advice.</p>
+      </div>
+    </section>
+
+    <!-- ========== MAIN APP ========== -->
+    <section id="app" class="screen hidden">
+      <header class="topbar">
+        <span class="brand">🥗 SnapCal</span>
+        <button class="icon-btn" id="open-settings" title="Settings" aria-label="Settings">⚙️</button>
+      </header>
+
+      <div class="wrap">
+        <!-- daily ring -->
+        <div class="ring-card">
+          <svg class="ring" viewBox="0 0 120 120" width="150" height="150">
+            <circle class="ring-bg" cx="60" cy="60" r="52" />
+            <circle class="ring-fg" id="ring-fg" cx="60" cy="60" r="52" />
+          </svg>
+          <div class="ring-center">
+            <div class="ring-num"><span id="kcal-eaten">0</span></div>
+            <div class="ring-sub">of <span id="kcal-goal">2000</span> kcal</div>
+            <div class="ring-left muted" id="kcal-left">2000 left</div>
+          </div>
+        </div>
+
+        <div class="macros" id="macros"></div>
+
+        <div class="actions">
+          <button class="btn block big" id="snap-btn">📷 Snap a photo of food</button>
+          <button class="btn alt block" id="search-btn">🔎 Search food manually</button>
+        </div>
+
+        <h2 class="log-title">Today <span class="muted" id="today-date"></span></h2>
+        <ul class="log" id="log"></ul>
+        <p class="empty muted" id="log-empty">No food logged yet. Snap a photo to start!</p>
+      </div>
+    </section>
+
+    <!-- ========== CAMERA SHEET ========== -->
+    <div class="sheet-backdrop hidden" id="cam-sheet">
+      <div class="sheet">
+        <div class="sheet-head">
+          <h3>📷 Detect food</h3>
+          <button class="icon-btn" id="cam-close" aria-label="Close">✕</button>
+        </div>
+        <input type="file" id="cam-input" accept="image/*" capture="environment" hidden />
+        <div class="preview-box" id="preview-box">
+          <p class="muted" id="cam-hint">Tap below to take or choose a photo. The food is detected on your device — your photo never leaves your phone.</p>
+          <img id="preview-img" alt="" hidden />
+        </div>
+        <div class="detect-status muted" id="detect-status" hidden></div>
+        <div class="detect-results" id="detect-results"></div>
+        <button class="btn block" id="pick-photo">Take / choose photo</button>
+      </div>
+    </div>
+
+    <!-- ========== SEARCH SHEET ========== -->
+    <div class="sheet-backdrop hidden" id="search-sheet">
+      <div class="sheet">
+        <div class="sheet-head">
+          <h3>🔎 Add food</h3>
+          <button class="icon-btn" id="search-close" aria-label="Close">✕</button>
+        </div>
+        <input type="search" id="search-input" placeholder="Search e.g. banana, pizza…" autocomplete="off" />
+        <ul class="search-results" id="search-results"></ul>
+      </div>
+    </div>
+
+    <!-- ========== QUANTITY SHEET ========== -->
+    <div class="sheet-backdrop hidden" id="qty-sheet">
+      <div class="sheet">
+        <div class="sheet-head">
+          <h3 id="qty-title">Add food</h3>
+          <button class="icon-btn" id="qty-close" aria-label="Close">✕</button>
+        </div>
+        <p class="muted" id="qty-serving"></p>
+        <label>Servings
+          <div class="stepper">
+            <button type="button" id="qty-minus">−</button>
+            <input id="qty-val" type="number" inputmode="decimal" step="0.5" min="0.5" value="1" />
+            <button type="button" id="qty-plus">+</button>
+          </div>
+        </label>
+        <div class="qty-kcal">≈ <b id="qty-kcal">0</b> kcal</div>
+        <button class="btn block" id="qty-add">Add to today</button>
+      </div>
+    </div>
+
+    <!-- ========== SETTINGS SHEET ========== -->
+    <div class="sheet-backdrop hidden" id="settings-sheet">
+      <div class="sheet">
+        <div class="sheet-head">
+          <h3>⚙️ Settings</h3>
+          <button class="icon-btn" id="settings-close" aria-label="Close">✕</button>
+        </div>
+        <div class="set-row"><span>Daily goal</span><b id="set-goal">2000 kcal</b></div>
+        <div class="set-row"><span>Maintenance (TDEE)</span><b id="set-tdee">— kcal</b></div>
+        <button class="btn alt block" id="set-recalc">Recalculate my goal</button>
+        <button class="btn alt block" id="set-clear">Clear today's log</button>
+        <p class="fineprint muted">SnapCal is a free, offline-first PWA. Data is stored only on this device.</p>
+      </div>
+    </div>
+
+    <div class="toast hidden" id="toast"></div>
+
+    <!-- On-device food detection model (free, no API key). Loaded lazily by app.js. -->
+    <script src="foods.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
